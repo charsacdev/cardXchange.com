@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardXchange | Premium High-Tech Gift Card Platform</title>
+  <meta name="description" content="Buy, sell, and exchange popular gift cards instantly via WhatsApp. Enjoy a premium, secure, and glassmorphic trading experience on CardXchange.">
+  
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Matte noise texture & ambient floating glows -->
+  <div class="matte-noise"></div>
+  <div class="ambient-bg">
+    <div class="glow-blob blob-cyan"></div>
+    <div class="glow-blob blob-magenta"></div>
+    <div class="glow-blob blob-purple"></div>
+  </div>
+
+  <!-- STICKY GLASS HEADER -->
+  <header class="glass-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-wrapper">
+        <svg class="logo-icon" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent-cyan)" />
+              <stop offset="50%" stop-color="var(--accent-purple)" />
+              <stop offset="100%" stop-color="var(--accent-magenta)" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="5" width="28" height="22" rx="4" />
+          <path d="M9 11l14 10 M23 11l-14 10" stroke-linecap="round" />
+          <path d="M12 11h-3v3 M20 21h3v-3" stroke-linecap="round" />
+        </svg>
+        <span>CardXchange</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="privacy.html" class="nav-link">Privacy Policy</a>
+        <a href="terms.html" class="nav-link">Terms of Service</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Light / Dark Mode Toggle -->
+        <button id="themeToggle" class="cart-trigger" title="Toggle Light/Dark Theme">
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21M4.95 4.95l1.59 1.59m10.91 10.91l1.59 1.59M3 12h2.25m13.5 0H21M4.95 19.05l1.59-1.59m10.91-10.91l1.59-1.59M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" />
+          </svg>
+        </button>
+
+        <!-- Shopping Cart -->
+        <button class="cart-trigger" onclick="openCart()" title="View Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Sell Cards Button -->
+        <button class="glass-btn btn-secondary header-sell-btn" onclick="document.getElementById('sell-section').scrollIntoView({behavior: 'smooth'})">
+          Sell Cards
+        </button>
+
+        <!-- Mobile Menu Toggle (Hamburger) -->
+        <button id="menuToggle" class="cart-trigger mobile-menu-trigger" title="Open Menu" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN HOMEPAGE CONTENT -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content" data-aos="fade-right">
+        <div class="brand-badge" style="border-color: rgba(16, 185, 129, 0.4); color: #10b981; background: rgba(16, 185, 129, 0.08); margin-bottom: 1.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.4rem;">
+          <span style="width: 6px; height: 6px; background: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
+          System Status: Operational
+        </div>
+        <h1>Secured Value. <br>High-Tech <span class="glow-text">Exchange</span>.</h1>
+        <p>
+          Welcome to CardXchange. Instantly purchase premium digital gift cards, or cash out your unused balances. All checkouts and exchange transactions are routed directly to our admin security desk on WhatsApp for instant validation and payment execution.
+        </p>
+        <div class="hero-actions">
+          <button class="glass-btn btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">
+            Browse Catalog
+          </button>
+          <button class="glass-btn" onclick="document.getElementById('sell-section').scrollIntoView({behavior: 'smooth'})">
+            Exchange Gift Cards
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>&lt; 5m</h3>
+            <p>Verification Speed</p>
+          </div>
+          <div class="stat-item">
+            <h3>98.7%</h3>
+            <p>Client Satisfaction</p>
+          </div>
+          <div class="stat-item">
+            <h3>256-bit</h3>
+            <p>SSL Encryption</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left">
+        <div class="visual-scene">
+          <div class="tech-card-deck">
+            <!-- Card 1: Steam -->
+            <div class="deck-card deck-card-1" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/steam_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  Steam
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: var(--accent-cyan); border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 8843</span>
+                <span class="deck-card-value">$100</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Apple -->
+            <div class="deck-card deck-card-2" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/apple_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  Apple
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: var(--accent-magenta); display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: var(--accent-magenta); border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 9210</span>
+                <span class="deck-card-value">$250</span>
+              </div>
+            </div>
+
+            <!-- Card 3: PlayStation -->
+            <div class="deck-card deck-card-3" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/playstation_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  PlayStation
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: var(--accent-blue); display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: var(--accent-blue); border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 4125</span>
+                <span class="deck-card-value">$50</span>
+              </div>
+            </div>
+
+            <!-- Card 4: Xbox -->
+            <div class="deck-card deck-card-4" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/xbox_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  Xbox
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: #10b981; display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: #10b981; border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 5562</span>
+                <span class="deck-card-value">$150</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Amazon -->
+            <div class="deck-card deck-card-5" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/amazon_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  Amazon
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: #f59e0b; display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: #f59e0b; border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 7731</span>
+                <span class="deck-card-value">$200</span>
+              </div>
+            </div>
+
+            <!-- Card 6: Google Play -->
+            <div class="deck-card deck-card-6" style="background-image: linear-gradient(to bottom, rgba(5, 7, 17, 0.25) 0%, rgba(5, 7, 17, 0.85) 100%), url('assets/googleplay_bg.png');">
+              <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="brand-badge">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75-3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5h15a2.25 2.25 0 002.25-2.25V14.1" />
+                  </svg>
+                  Google Play
+                </div>
+                <div style="width: 28px; height: 20px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 4px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.3); opacity: 0.85;"></div>
+              </div>
+              <div style="font-size: 0.6rem; font-family: monospace; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                <span style="display: inline-block; width: 4px; height: 4px; background: var(--accent-cyan); border-radius: 50%; animation: blink 1s infinite alternate;"></span>
+                SECURE TRADING ACTIVE
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: auto;">
+                <span style="font-size: 0.75rem; font-family: monospace; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">•••• •••• •••• 6610</span>
+                <span class="deck-card-value">$75</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar" data-aos="fade-up">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0110 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0114 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.745 3.745 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+          </svg>
+        </div>
+        <div class="trust-info">
+          <h4>Secure Clearing Desk</h4>
+          <p>Manual admin verification on WhatsApp</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+          </svg>
+        </div>
+        <div class="trust-info">
+          <h4>Fast Code Validation</h4>
+          <p>Codes verified inside the chat desk</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 22px; height: 22px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="trust-info">
+          <h4>Top-Tier Buyout Rates</h4>
+          <p>Get paid up to 90% card balance value</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATALOG -->
+    <div id="catalog" class="catalog-section" data-aos="fade-up">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>Featured Gift Cards</h2>
+          <p>Select your card, choose a denomination, and add to your cart.</p>
+        </div>
+        <div class="search-filter-bar">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search cards (e.g. Steam)...">
+          </div>
+          <select id="filterSelect" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="gaming">Gaming</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="shopping">Shopping</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Dynamic via app.js -->
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works" data-aos="fade-up">
+      <div class="section-title" style="margin-bottom: 2rem;">
+        <h2>How CardXchange Works</h2>
+        <p>Buying and selling digital value has never been simpler.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-aos="zoom-in" data-aos-delay="0">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 28px; height: 28px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+            </svg>
+          </div>
+          <h3>Select Brand & Value</h3>
+          <p>Browse our catalog of premium brands and choose the exact card balance you want.</p>
+        </div>
+        <div class="step-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 28px; height: 28px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15.75a3 3 0 11-6 0 3 3 0 016 0zM12 18.75a3 3 0 11-6 0 3 3 0 016 0zM12 18.75h3.75m-3.75 0v-3.75m3.75 3.75v3.75m-3.75-3.75H8.25m4.125-9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12" />
+            </svg>
+          </div>
+          <h3>Submit Details</h3>
+          <p>Input your delivery email and billing name inside our secure checkout form. No password required.</p>
+        </div>
+        <div class="step-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 28px; height: 28px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+          </div>
+          <h3>WhatsApp Payout/Delivery</h3>
+          <p>Send your order summary to the admin on WhatsApp to finalize the transaction instantly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY & OPERATIONS (TEAM SECTION) -->
+    <section class="team-showcase-section" data-aos="fade-up">
+      <div class="showcase-grid">
+        <div class="showcase-visual" data-aos="fade-right">
+          <div class="showcase-img-panel">
+            <img src="assets/team_office_1.jpg" alt="CardXchange Security and Operations Desk Team">
+          </div>
+        </div>
+        <div class="showcase-text" data-aos="fade-left">
+          <div class="brand-badge" style="border-color: rgba(0, 242, 254, 0.4); color: var(--accent-cyan); background: rgba(0, 242, 254, 0.08); margin-bottom: 1.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <span style="width: 6px; height: 6px; background: var(--accent-cyan); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px var(--accent-cyan);"></span>
+            Security Desk Active
+          </div>
+          <h2>Human Verification. <br>Enterprise Grade <span>Protection</span>.</h2>
+          <p>
+            Unlike automated platforms that are vulnerable to credential scraping, fraud exploits, and validation delays, CardXchange routes your transaction records directly to our human operations desk on WhatsApp.
+          </p>
+          <p>
+            Our dedicated, professional staff works in shifts 24/7/365 to verify codes, authenticate balances, and execute payouts to your preferred account within 10 to 15 minutes. Experience security managed by real experts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELL / EXCHANGE PANEL -->
+    <div id="sell-section" class="exchange-section" data-aos="fade-up">
+      <div class="exchange-grid">
+        <div class="exchange-text" data-aos="fade-right">
+          <h2>Cash Out Instantly. <br>Trade with <span>Confidence</span>.</h2>
+          <p>
+            Got unused, unwanted gift cards? Turn them into cash instantly. We offer industry-leading exchange rates and transfer funds directly to your preferred payment account in 15 minutes.
+          </p>
+          <div class="exchange-features">
+            <div class="exchange-feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span style="font-weight: 500;">Up to 90% Face Value Payouts</span>
+            </div>
+            <div class="exchange-feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span style="font-weight: 500;">Bank Transfer, PayPal, or Crypto payouts</span>
+            </div>
+            <div class="exchange-feature-item">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span style="font-weight: 500;">Direct WhatsApp clearing verification</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exchange-form-panel" data-aos="fade-left">
+          <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 1.5rem;">Card Exchange Panel</h3>
+          <form id="sellForm" onsubmit="handleSellSubmit(event)">
+            <div class="form-group">
+              <label for="sellBrand">Gift Card Brand</label>
+              <select id="sellBrand" class="form-input" style="cursor: pointer;">
+                <option value="steam">Steam Gift Card</option>
+                <option value="amazon">Amazon Gift Card</option>
+                <option value="apple">Apple Gift Card</option>
+                <option value="playstation">PlayStation Network</option>
+                <option value="xbox">Xbox Live & Games</option>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="sellValue">Face Value</label>
+                <div class="input-currency">
+                  <input type="number" id="sellValue" class="form-input" placeholder="100" min="5" max="1000" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sellCode">Card Code / PIN</label>
+                <input type="text" id="sellCode" class="form-input" placeholder="XXXX-XXXX-XXXX" required>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="sellPaymentMethod">Payout Method</label>
+                <select id="sellPaymentMethod" class="form-input" style="cursor: pointer;">
+                  <option value="paypal">PayPal</option>
+                  <option value="bank">Bank Transfer</option>
+                  <option value="usdt">Crypto (USDT TRC20)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sellPaymentDetail">Payment Destination</label>
+                <input type="text" id="sellPaymentDetail" class="form-input" placeholder="e.g. email or bank info" required>
+              </div>
+            </div>
+
+            <div class="quote-result">
+              <span class="quote-label">Your Payout Quote</span>
+              <span class="quote-value" id="quoteValue">$0.00</span>
+            </div>
+
+            <button type="submit" id="quoteSubmitBtn" class="glass-btn btn-secondary quote-submit-btn" disabled style="opacity: 0.5; justify-content: center;">
+              Submit for Exchange
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PERSISTENT CART SIDEBAR DRAWER -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button id="cartCloseBtn" class="cart-close">✕</button>
+    </div>
+    
+    <div id="cartItems" class="cart-items">
+      <!-- Dynamic via app.js -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="glass-btn btn-primary cart-checkout-btn" onclick="triggerCheckout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE OFF-CANVAS MENU DRAWER -->
+  <aside id="menuDrawer" class="menu-drawer">
+    <div class="menu-header">
+      <div class="logo-wrapper" style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; background: var(--logo-text-color); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <svg class="logo-icon" viewBox="0 0 32 32" style="width: 24px; height: 24px; fill: none; stroke: url(#logoGrad); stroke-width: 2.5;">
+          <rect x="2" y="5" width="28" height="22" rx="4" />
+          <path d="M9 11l14 10 M23 11l-14 10" stroke-linecap="round" />
+          <path d="M12 11h-3v3 M20 21h3v-3" stroke-linecap="round" />
+        </svg>
+        <span>CardXchange</span>
+      </div>
+      <button id="menuCloseBtn" class="cart-close">✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link active">Home</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+      <a href="terms.html" class="mobile-nav-link">Terms of Service</a>
+      <a href="index.html#sell-section" class="glass-btn btn-secondary mobile-sell-btn">Sell Cards</a>
+    </nav>
+  </aside>
+
+  <!-- SHARED DRAWER OVERLAY BACKDROP -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div id="modalContent" class="glass-modal">
+      <!-- Dynamic via app.js -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand" data-aos="fade-right">
+        <h3>CardXchange</h3>
+        <p>Premium dark glassmorphic platform for secure, instant digital gift card purchases and cash-outs.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-links" data-aos="fade-up" data-aos-delay="100">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#catalog">Buy Gift Cards</a></li>
+          <li><a href="index.html#sell-section">Sell Gift Cards</a></li>
+          <li><a href="about.html">About Our Platform</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links" data-aos="fade-up" data-aos-delay="200">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 CardXchange Platform. All rights reserved.</p>
+      <p>Designed with premium glassmorphism. Secure TLS Encrypted.</p>
+    </div>
+  </footer>
+
+  <!-- Local Scripts -->
+  <script src="js/aos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

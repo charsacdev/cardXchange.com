@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service | CardXchange Platform</title>
+  <meta name="description" content="Review the terms of service, buying policy, and selling rules on CardXchange.">
+  
+  <link rel="stylesheet" href="css/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Matte noise texture & ambient floating glows -->
+  <div class="matte-noise"></div>
+  <div class="ambient-bg">
+    <div class="glow-blob blob-cyan"></div>
+    <div class="glow-blob blob-magenta"></div>
+    <div class="glow-blob blob-purple"></div>
+  </div>
+
+  <!-- STICKY GLASS HEADER -->
+  <header class="glass-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo-wrapper">
+        <svg class="logo-icon" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--accent-cyan)" />
+              <stop offset="50%" stop-color="var(--accent-purple)" />
+              <stop offset="100%" stop-color="var(--accent-magenta)" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="5" width="28" height="22" rx="4" />
+          <path d="M9 11l14 10 M23 11l-14 10" stroke-linecap="round" />
+          <path d="M12 11h-3v3 M20 21h3v-3" stroke-linecap="round" />
+        </svg>
+        <span>CardXchange</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="privacy.html" class="nav-link">Privacy Policy</a>
+        <a href="terms.html" class="nav-link active">Terms of Service</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Light / Dark Mode Toggle Switcher -->
+        <button id="themeToggle" class="cart-trigger" title="Toggle Light/Dark Theme">
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m0 13.5V21M4.95 4.95l1.59 1.59m10.91 10.91l1.59 1.59M3 12h2.25m13.5 0H21M4.95 19.05l1.59-1.59m10.91-10.91l1.59-1.59M12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z" />
+          </svg>
+        </button>
+
+        <!-- Shopping Cart -->
+        <button class="cart-trigger" onclick="openCart()" title="View Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Sell Cards Button -->
+        <a href="index.html#sell-section" class="glass-btn btn-secondary header-sell-btn">
+          Sell Cards
+        </a>
+
+        <!-- Mobile Menu Toggle (Hamburger) -->
+        <button id="menuToggle" class="cart-trigger mobile-menu-trigger" title="Open Menu" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN TERMS CONTENT (UNWRAPPED SLEEK TYPOGRAPHY) -->
+  <main>
+    <section class="legal-section">
+      <div class="legal-header" data-aos="fade-down">
+        <h1>Terms of Service</h1>
+        <p>Last updated: June 19, 2026</p>
+      </div>
+      <div class="legal-content-unwrapped" data-aos="fade-up" data-aos-delay="100">
+        <h2>1. Acceptance of Terms</h2>
+        <p>By accessing or using the CardXchange platform, you agree to comply with and be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.</p>
+
+        <h2>2. Gift Card Purchases</h2>
+        <p>All digital gift card purchases are final, non-refundable, and non-returnable once the codes have been delivered to your email inbox. It is the buyer's responsibility to ensure they enter the correct delivery email address.</p>
+
+        <h2>3. Gift Card Selling & Exchanging</h2>
+        <p>When you submit a card for exchange on CardXchange, you warrant that:</p>
+        <ul>
+          <li>You are the legal owner of the gift card and have full authority to sell it.</li>
+          <li>The card has the exact face value balance you input in our exchange form.</li>
+          <li>The code and PIN submitted are valid and unused.</li>
+        </ul>
+        <p>Any attempt to sell depleted, stolen, or fraudulent codes will result in immediate cancellation of the transaction, ban of your payment details, and reporting to relevant anti-fraud authorities.</p>
+
+        <h2>4. Payout Processing Time</h2>
+        <p>While most exchanges are processed and paid out within 15 minutes of validation, network congestion, bank hold periods, or additional fraud checks may delay payouts by up to 24 hours.</p>
+
+        <h2>5. Limitation of Liability</h2>
+        <p>CardXchange is not liable for any losses resulting from unauthorized card use, incorrect delivery emails entered by the user, or third-party merchant bans after successful delivery.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PERSISTENT CART SIDEBAR DRAWER -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Shopping Cart</h2>
+      <button id="cartCloseBtn" class="cart-close">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <!-- Populated dynamically via app.js -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="glass-btn btn-primary cart-checkout-btn" onclick="triggerCheckout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE OFF-CANVAS MENU DRAWER -->
+  <aside id="menuDrawer" class="menu-drawer">
+    <div class="menu-header">
+      <div class="logo-wrapper" style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; background: var(--logo-text-color); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <svg class="logo-icon" viewBox="0 0 32 32" style="width: 24px; height: 24px; fill: none; stroke: url(#logoGrad); stroke-width: 2.5;">
+          <rect x="2" y="5" width="28" height="22" rx="4" />
+          <path d="M9 11l14 10 M23 11l-14 10" stroke-linecap="round" />
+          <path d="M12 11h-3v3 M20 21h3v-3" stroke-linecap="round" />
+        </svg>
+        <span>CardXchange</span>
+      </div>
+      <button id="menuCloseBtn" class="cart-close">✕</button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+      <a href="terms.html" class="mobile-nav-link active">Terms of Service</a>
+      <a href="index.html#sell-section" class="glass-btn btn-secondary mobile-sell-btn">Sell Cards</a>
+    </nav>
+  </aside>
+
+  <!-- SHARED DRAWER OVERLAY BACKDROP -->
+  <div id="drawerOverlay" class="drawer-overlay"></div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div id="modalContent" class="glass-modal">
+      <!-- Dynamic via app.js -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand" data-aos="fade-right">
+        <h3>CardXchange</h3>
+        <p>Premium dark glassmorphic platform for secure, instant digital gift card purchases and cash-outs.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-links" data-aos="fade-up" data-aos-delay="100">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#catalog">Buy Gift Cards</a></li>
+          <li><a href="index.html#sell-section">Sell Gift Cards</a></li>
+          <li><a href="about.html">About Our Platform</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links" data-aos="fade-up" data-aos-delay="200">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 CardXchange Platform. All rights reserved.</p>
+      <p>Designed with premium glassmorphism. Secure TLS Encrypted.</p>
+    </div>
+  </footer>
+
+  <!-- Local Scripts -->
+  <script src="js/aos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
